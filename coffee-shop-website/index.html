@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kettle Street Coffee – Small-batch coffee and fresh bakes</title>
+    <meta
+      name="description"
+      content="Kettle Street Coffee: small-batch roasted coffee, fresh pastries and a warm corner to work or meet."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a href="#home" class="logo">Kettle Street</a>
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        &#9776;
+      </button>
+      <nav id="menu">
+        <a href="#menu-section">Menu</a>
+        <a href="#about">Our story</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit</a>
+        <button class="cart-btn" id="cartBtn" aria-label="Open order">
+          Order <span id="cartCount">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-text">
+          <p class="status" id="openStatus"></p>
+          <h1>Coffee roasted this week, poured today.</h1>
+          <p>
+            We roast small batches every Monday and bake each morning. Come in
+            for a flat white, stay for the almond croissant.
+          </p>
+          <a class="btn" href="#menu-section">See the menu</a>
+        </div>
+        <div class="cup" aria-hidden="true">
+          <span class="steam s1"></span><span class="steam s2"></span
+          ><span class="steam s3"></span>
+          <div class="mug"><div class="handle"></div></div>
+        </div>
+      </section>
+
+      <section id="menu-section" class="wrap">
+        <h2>Menu</h2>
+        <p class="lead">
+          Tap "Add" to build your order, then open Order to see the total.
+        </p>
+        <div class="tabs" id="tabs"></div>
+        <div class="grid" id="menuGrid" aria-live="polite"></div>
+      </section>
+
+      <section id="about" class="wrap alt">
+        <h2>Our story</h2>
+        <div class="two">
+          <p>
+            Kettle Street started in 2018 as a single espresso machine in a
+            bookshop corner. Today we still buy directly from three family
+            farms, roast on site, and keep the recipes simple.
+          </p>
+          <ul class="facts">
+            <li><strong id="n1" data-to="3">0</strong> partner farms</li>
+            <li>
+              <strong id="n2" data-to="12">0</strong> single-origin beans a year
+            </li>
+            <li>
+              <strong id="n3" data-to="40000">0</strong> cups poured last year
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="reviews" class="wrap">
+        <h2>What guests say</h2>
+        <div class="slider">
+          <button id="prev" aria-label="Previous review">&larr;</button>
+          <blockquote id="quote" aria-live="polite"></blockquote>
+          <button id="next" aria-label="Next review">&rarr;</button>
+        </div>
+      </section>
+
+      <section id="visit" class="wrap alt">
+        <h2>Visit or reserve a table</h2>
+        <div class="two">
+          <div>
+            <h3>Opening hours</h3>
+            <table class="hours">
+              <tr>
+                <td>Monday to Friday</td>
+                <td>7:00 am – 8:00 pm</td>
+              </tr>
+              <tr>
+                <td>Saturday</td>
+                <td>8:00 am – 9:00 pm</td>
+              </tr>
+              <tr>
+                <td>Sunday</td>
+                <td>8:00 am – 6:00 pm</td>
+              </tr>
+            </table>
+            <p class="addr">12 Kettle Street, Old Mill District</p>
+          </div>
+          <form id="form" novalidate>
+            <label>Name <input type="text" id="name" /></label>
+            <label>Email <input type="email" id="email" /></label>
+            <label>Date <input type="date" id="date" /></label>
+            <label
+              >Guests
+              <select id="guests">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+              </select>
+            </label>
+            <p id="formMsg" class="feedback" aria-live="polite"></p>
+            <button class="btn" type="submit">Reserve table</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <aside class="drawer" id="drawer" aria-label="Your order" hidden>
+      <div class="drawer-head">
+        <h3>Your order</h3>
+        <button id="closeCart" aria-label="Close order">&times;</button>
+      </div>
+      <ul id="cartList"></ul>
+      <p class="total">Total: <strong id="cartTotal">Rs. 0</strong></p>
+      <button class="btn" id="checkout">Place order</button>
+      <p id="orderMsg" class="feedback" aria-live="polite"></p>
+    </aside>
+
+    <footer>
+      <p>
+        &copy; 2026 Kettle Street Coffee.
+      </p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
